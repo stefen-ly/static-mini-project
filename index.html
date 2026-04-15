@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizera | Master Your Craft</title>
+  <link rel="stylesheet" href="/src/output.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+    .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+  </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-[#0f172a] dark:text-white transition-colors duration-300 font-sans">
+
+<div id="navbar"></div>
+
+<section class="relative overflow-hidden pt-32 pb-24 text-center px-6">
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-500/30 blur-[120px] rounded-full"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/20 blur-[120px] rounded-full"></div>
+  </div>
+
+<div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-indigo-600 uppercase bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-400 rounded-full">
+  <span class="relative flex h-2 w-2">
+    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+    <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+  </span>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500">
+    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+  </svg>
+  
+  <span>New: React JS Challenges Live</span>
+</div>
+
+  <h1 class="text-6xl md:text-7xl font-black tracking-tighter mb-6">
+    Learn Faster. <br/>
+    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
+      Play Smarter.
+    </span>
+  </h1>
+
+  <p class="mt-4 text-lg md:text-xl text-gray-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+    Quizera transforms boring study sessions into high-stakes quests. Master coding, science, and history while climbing the global ranks.
+  </p>
+
+  <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+    <a href="categories.html" class="group bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-1 flex items-center gap-2">
+      Start Your Quest <i class="fas fa-chevron-right text-xs group-hover:translate-x-1 transition"></i>
+    </a>
+    <div class="flex -space-x-3 overflow-hidden p-2">
+      <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900" src="https://i.pravatar.cc/100?u=1" alt="">
+      <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900" src="https://i.pravatar.cc/100?u=2" alt="">
+      <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900" src="https://i.pravatar.cc/100?u=3" alt="">
+      <div class="flex items-center justify-center h-10 w-10 rounded-full bg-slate-800 ring-2 ring-white dark:ring-slate-900 text-[10px] font-bold">+2k</div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 max-w-6xl mx-auto px-6">
+  <div class="text-center mb-16">
+    <h2 class="text-3xl font-bold mb-4">Your Path to Mastery</h2>
+    <div class="h-1 w-20 bg-indigo-600 mx-auto rounded-full"></div>
+  </div>
+  
+  <div class="grid md:grid-cols-3 gap-12 relative">
+    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-slate-200 dark:bg-slate-800 -z-10"></div>
+    
+    <div class="group bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center relative hover:shadow-xl transition-all duration-300">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">1</div>
+      
+      <div class="flex justify-center mb-6 mt-4 text-indigo-500 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.5 2a2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1 0-5Z"/><path d="M14.5 2a2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1 0-5Z"/><path d="M20 9.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 5 0Z"/><path d="M9 9.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 5 0Z"/><path d="M12 13a4.5 4.5 0 0 0-4.5 4.5V22h9v-4.5A4.5 4.5 0 0 0 12 13Z"/>
+          <path d="M12 7v6"/>
+        </svg>
+      </div>
+      
+      <h3 class="text-xl font-bold mb-3">Choose a Topic</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm">Select from our library of 1,200+ expert-curated quizzes across all domains.</p>
+    </div>
+
+    <div class="group bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center relative hover:shadow-xl transition-all duration-300">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">2</div>
+      
+      <div class="flex justify-center mb-6 mt-4 text-purple-500 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="20" y2="20"/><line x1="20" y1="20" x2="21" y2="19"/>
+          <polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="5" y2="13"/><line x1="8" y1="16" x2="4" y2="20"/><line x1="5" y1="21" x2="4" y2="20"/><line x1="4" y1="20" x2="3" y2="19"/>
+        </svg>
+      </div>
+      
+      <h3 class="text-xl font-bold mb-3">Battle the Clock</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm">Answer rapid-fire questions to build your streak and maximize your XP gain.</p>
+    </div>
+
+    <div class="group bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 text-center relative hover:shadow-xl transition-all duration-300">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">3</div>
+      
+      <div class="flex justify-center mb-6 mt-4 text-pink-500 group-hover:scale-110 transition-transform duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      
+      <h3 class="text-xl font-bold mb-3">Claim Rewards</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm">Unlock rare badges, climb the leaderboard, and showcase your achievements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-slate-900 text-white">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="text-4xl font-bold mb-6">Compete with the <span class="text-indigo-400">Best.</span></h2>
+      <p class="text-slate-400 mb-8 text-lg">Don't just learn in isolation. Join our weekly leagues and see how you stack up against thousands of students worldwide.</p>
+      <ul class="space-y-4">
+        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-400"></i> Weekly Prize Pools</li>
+        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-400"></i> Local & Global Rankings</li>
+        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-400"></i> Real-time Matchmaking</li>
+      </ul>
+    </div>
+    <div class="bg-slate-800 border border-slate-700 rounded-3xl p-6 shadow-2xl overflow-hidden relative">
+        <div class="flex justify-between items-center mb-6">
+            <h4 class="font-bold">Weekly Top Learners</h4>
+            <span class="text-xs bg-indigo-500/20 text-indigo-400 px-3 py-1 rounded-full uppercase font-bold tracking-tighter">Live</span>
+        </div>
+        <div class="space-y-4">
+            <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-xl border border-slate-700">
+                <div class="flex items-center gap-3">
+                    <span class="text-yellow-500 font-bold">1</span>
+                    <img src="https://i.pravatar.cc/100?u=a" class="w-8 h-8 rounded-full border-2 border-yellow-500" />
+                    <span class="font-medium">Sarah_Dev</span>
+                </div>
+                <span class="font-mono text-indigo-400">12,450 XP</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-xl border border-transparent">
+                <div class="flex items-center gap-3">
+                    <span class="text-slate-400 font-bold">2</span>
+                    <img src="https://i.pravatar.cc/100?u=b" class="w-8 h-8 rounded-full border-2 border-slate-400" />
+                    <span class="font-medium">Kevin_Code</span>
+                </div>
+                <span class="font-mono text-indigo-400">11,200 XP</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-xl border border-transparent">
+                <div class="flex items-center gap-3">
+                    <span class="text-orange-500 font-bold">3</span>
+                    <img src="https://i.pravatar.cc/100?u=c" class="w-8 h-8 rounded-full border-2 border-orange-500" />
+                    <span class="font-medium">Alex_J</span>
+                </div>
+                <span class="font-mono text-indigo-400">9,800 XP</span>
+            </div>
+        </div>
+        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-indigo-600/20 blur-3xl rounded-full"></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 bg-white dark:bg-[#0f172a]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex text-yellow-500 text-xs gap-1">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <svg class="w-8 h-8 text-indigo-500/20" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8H6v2a2 2 0 002 2h2v4H8a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2zm16 0v8h-4v2a2 2 0 002 2h2v4h-2a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2z"/></svg>
+        </div>
+        
+        <p class="text-slate-600 dark:text-slate-400 italic mb-8 leading-relaxed">
+          "Passed my AWS certification thanks to the daily practice quizzes here. The gamification keeps you coming back!"
+        </p>
+        
+        <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" 
+                 alt="Marcus Chen" 
+                 class="w-12 h-12 rounded-full object-cover ring-2 ring-indigo-500/20 group-hover:ring-indigo-500 transition-all shadow-md">
+            <div>
+              <span class="block font-bold text-sm text-slate-800 dark:text-white">Marcus Chen</span>
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Cloud Engineer</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex text-yellow-500 text-xs gap-1">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <svg class="w-8 h-8 text-purple-500/20" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8H6v2a2 2 0 002 2h2v4H8a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2zm16 0v8h-4v2a2 2 0 002 2h2v4h-2a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2z"/></svg>
+        </div>
+        
+        <p class="text-slate-600 dark:text-slate-400 italic mb-8 leading-relaxed">
+          "I finally understand JavaScript closures. The visual feedback and badge system actually made it fun."
+        </p>
+        
+        <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" 
+                 alt="Elena Rodriguez" 
+                 class="w-12 h-12 rounded-full object-cover ring-2 ring-purple-500/20 group-hover:ring-purple-500 transition-all shadow-md">
+            <div>
+              <span class="block font-bold text-sm text-slate-800 dark:text-white">Elena Rodriguez</span>
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Web Developer</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="group p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex text-yellow-500 text-xs gap-1">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <svg class="w-8 h-8 text-pink-500/20" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8v8H6v2a2 2 0 002 2h2v4H8a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2zm16 0v8h-4v2a2 2 0 002 2h2v4h-2a6 6 0 01-6-6v-8a2 2 0 012-2h4a2 2 0 012 2z"/></svg>
+        </div>
+        
+        <p class="text-slate-600 dark:text-slate-400 italic mb-8 leading-relaxed">
+          "The best part is competing with my friends. We've been on a 30-day streak together!"
+        </p>
+        
+        <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&h=100&fit=crop" 
+                 alt="James Wilson" 
+                 class="w-12 h-12 rounded-full object-cover ring-2 ring-pink-500/20 group-hover:ring-pink-500 transition-all shadow-md">
+            <div>
+              <span class="block font-bold text-sm text-slate-800 dark:text-white">James Wilson</span>
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">UX Designer</span>
+            </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+<section class="py-20 max-w-3xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Curious about <span class="text-indigo-600">Quizera?</span></h2>
+    <div class="space-y-4">
+        <details class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold">
+                Is Quizera free to use?
+                <i class="fas fa-plus text-xs group-open:rotate-45 transition"></i>
+            </summary>
+            <p class="mt-4 text-slate-500 text-sm leading-relaxed">Yes! Our core platform is free for students worldwide. We believe knowledge should be accessible to everyone who is willing to play.</p>
+        </details>
+        <details class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold">
+                Can I create my own quizzes?
+                <i class="fas fa-plus text-xs group-open:rotate-45 transition"></i>
+            </summary>
+            <p class="mt-4 text-slate-500 text-sm leading-relaxed">Currently, quizzes are curated by our experts, but we are launching "Quizera Studio" next month for community creators.</p>
+        </details>
+    </div>
+</section>
+
+<section class="py-24 px-6">
+    <div class="max-w-6xl mx-auto bg-slate-900 rounded-[3rem] p-12 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/20 blur-3xl rounded-full"></div>
+        <h2 class="text-4xl font-bold text-white mb-6">Never Stop Learning.</h2>
+        <p class="text-slate-400 mb-10 max-w-xl mx-auto">Join 50,000+ learners. Get weekly brain teasers and platform updates delivered to your inbox.</p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+            <input type="email" placeholder="Enter your email" class="flex-grow bg-slate-800 border border-slate-700 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 text-white transition">
+            <button class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-2xl transition shadow-lg shadow-indigo-500/20">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="src/js/main.js"></script>
+<script>
+loadComponent("navbar", "components/navbar.html");
+loadComponent("footer", "components/footer.html");
+</script>
+
+</body>
+</html>

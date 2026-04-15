@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizera | Our Story</title>
+  <link rel="stylesheet" href="/src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 dark:bg-[#0f172a] dark:text-white leading-relaxed">
+
+<div id="navbar"></div>
+
+<section class="py-20 px-6 pt-36">
+    <div class="max-w-4xl mx-auto text-center">
+        <span class="text-indigo-600 font-bold tracking-widest uppercase text-sm">The Vision</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-6">
+            Making Learning as <span class="text-indigo-600">Addictive</span> as Gaming.
+        </h1>
+        <p class="text-xl text-gray-600 dark:text-slate-400">
+            Quizera was born out of a simple idea: Education shouldn't feel like a chore. 
+            By combining cognitive science with gamification, we've built a space where 
+            curiosity is rewarded and mastery is the ultimate prize.
+        </p>
+    </div>
+</section>
+
+<section class="py-16 bg-white dark:bg-slate-800/50">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+        <div class="text-center space-y-4">
+            <div class="text-indigo-500 text-4xl"><i class="fas fa-brain"></i></div>
+            <h3 class="text-xl font-bold">Active Recall</h3>
+            <p class="text-gray-500 dark:text-slate-400">Testing yourself is 3x more effective than re-reading. Our quizzes are designed to trigger long-term memory.</p>
+        </div>
+        <div class="text-center space-y-4">
+            <div class="text-purple-500 text-4xl"><i class="fas fa-fire"></i></div>
+            <h3 class="text-xl font-bold">Daily Momentum</h3>
+            <p class="text-gray-500 dark:text-slate-400">With streak tracking and XP rewards, we turn the learning process into a habit you won't want to break.</p>
+        </div>
+        <div class="text-center space-y-4">
+            <div class="text-orange-500 text-4xl"><i class="fas fa-medal"></i></div>
+            <h3 class="text-xl font-bold">Skill Validation</h3>
+            <p class="text-gray-500 dark:text-slate-400">Earn badges and climb the leaderboard to prove your expertise to yourself and the world.</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 max-w-5xl mx-auto px-6">
+    <div class="bg-indigo-600 rounded-3xl p-8 md:p-12 text-white overflow-hidden relative">
+        <div class="relative z-10">
+            <h2 class="text-3xl font-bold mb-8">How it's Built</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><i class="fab fa-html5"></i></div>
+                        <div>
+                            <h4 class="font-bold">Semantic HTML5</h4>
+                            <p class="text-indigo-100 text-sm">Clean, accessible structure for better SEO and screen-reader support.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><i class="fab fa-css3-alt"></i></div>
+                        <div>
+                            <h4 class="font-bold">Tailwind CSS</h4>
+                            <p class="text-indigo-100 text-sm">Utility-first styling for a highly responsive and modern dark-mode UI.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><i class="fab fa-js"></i></div>
+                        <div>
+                            <h4 class="font-bold">Vanilla JavaScript</h4>
+                            <p class="text-indigo-100 text-sm">Dynamic DOM manipulation, State management, and Quiz logic.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><i class="fas fa-database"></i></div>
+                        <div>
+                            <h4 class="font-bold">Local Storage</h4>
+                            <p class="text-indigo-100 text-sm">Persistent user data, high scores, and theme settings saved locally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute -bottom-12 -right-12 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+    </div>
+</section>
+
+<section class="py-16 text-center px-6">
+    <h2 class="text-2xl font-bold mb-4">Constant Evolution</h2>
+    <p class="text-gray-500 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+        Quizera is an evolving project. We are constantly adding new categories, 
+        sharpening the algorithm, and improving the user experience.
+    </p>
+    <a href="https://github.com/stefen-ly" class="inline-flex items-center gap-2 bg-slate-800 dark:bg-white dark:text-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 transition">
+        <i class="fab fa-github"></i> View on GitHub
+    </a>
+</section>
+
+<div id="footer"></div>
+
+<script src="src/js/main.js"></script>
+<script>
+loadComponent("navbar", "components/navbar.html");
+loadComponent("footer", "components/footer.html");
+</script>
+
+</body>
+</html>

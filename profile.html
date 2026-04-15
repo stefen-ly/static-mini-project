@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizera | Player Dashboard</title>
+  <link rel="stylesheet" href="/src/output.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 dark:bg-[#0f172a] dark:text-white transition-colors duration-300">
+
+<div id="navbar"></div>
+
+<section class="pt-32 pb-10 px-6 text-center bg-gradient-to-b from-indigo-50/50 dark:from-indigo-900/20 to-transparent">
+  <div class="inline-block p-3 rounded-2xl bg-indigo-600/10 text-indigo-600 mb-4">
+    <i class="fas fa-chart-line text-2xl"></i>
+  </div>
+  <h1 class="text-4xl font-black tracking-tight">
+    Player <span class="text-indigo-600">Performance</span>
+  </h1>
+  <p class="text-gray-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
+    Analyze your progress, track your accuracy, and climb the ranks to become a Quiz Master.
+  </p>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  
+  <div class="group bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center text-indigo-600">
+        <i class="fas fa-star"></i>
+      </div>
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Total XP</span>
+    </div>
+    <h2 id="totalScore" class="text-3xl font-black tracking-tight">0</h2>
+  </div>
+
+  <div class="group bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center text-green-600">
+        <i class="fas fa-crown"></i>
+      </div>
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Personal Best</span>
+    </div>
+    <h2 id="bestScore" class="text-3xl font-black tracking-tight text-green-500">0</h2>
+  </div>
+
+  <div class="group bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-10 h-10 rounded-xl bg-yellow-100 dark:bg-yellow-900/40 flex items-center justify-center text-yellow-600">
+        <i class="fas fa-gamepad"></i>
+      </div>
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Sessions</span>
+    </div>
+    <h2 id="played" class="text-3xl font-black tracking-tight text-yellow-500">0</h2>
+  </div>
+
+  <div class="group bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center text-purple-600">
+        <i class="fas fa-bullseye"></i>
+      </div>
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Accuracy</span>
+    </div>
+    <h2 id="accuracy" class="text-3xl font-black tracking-tight text-purple-500">0%</h2>
+  </div>
+
+</section>
+
+<section class="max-w-4xl mx-auto px-6 py-12">
+  <div class="relative bg-white dark:bg-slate-800 rounded-[2rem] p-8 shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
+    
+    <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+      <div class="flex-shrink-0 text-center">
+        <div id="levelIcon" class="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white text-3xl shadow-lg shadow-indigo-500/40 mb-3">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 id="level" class="text-2xl font-black uppercase tracking-tight">Bronze</h3>
+      </div>
+
+      <div class="flex-grow w-full">
+        <div class="flex justify-between items-end mb-2">
+          <span class="text-sm font-bold text-slate-500">Level Progress</span>
+          <span id="xpText" class="text-xs font-mono text-indigo-600">0 / 1000 XP</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-900 h-4 rounded-full overflow-hidden p-1 border border-slate-200 dark:border-slate-700">
+          <div id="xpBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-1000" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-slate-400 mt-4 italic text-center md:text-left">
+          Earn <span id="nextLevelXp">100</span> more XP to reach the next tier!
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 py-10 pb-24">
+  <h2 class="text-2xl font-black text-center mb-10 tracking-tight">Achievement Room</h2>
+  
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+    <div class="badge-card grayscale opacity-50 transition-all duration-500 hover:grayscale-0 hover:opacity-100 text-center group" id="badge-bronze">
+      <div class="w-20 h-20 mx-auto bg-orange-100 dark:bg-orange-900/20 rounded-2xl flex items-center justify-center text-3xl text-orange-600 mb-3 group-hover:scale-110 transition">
+        <i class="fas fa-medal"></i>
+      </div>
+      <p class="font-bold text-sm">Starter</p>
+      <p class="text-[10px] uppercase text-slate-400">Score 1+ XP</p>
+    </div>
+
+    <div class="badge-card grayscale opacity-50 transition-all duration-500 hover:grayscale-0 hover:opacity-100 text-center group" id="badge-silver">
+      <div class="w-20 h-20 mx-auto bg-slate-200 dark:bg-slate-700/40 rounded-2xl flex items-center justify-center text-3xl text-slate-500 mb-3 group-hover:scale-110 transition">
+        <i class="fas fa-award"></i>
+      </div>
+      <p class="font-bold text-sm">Scholar</p>
+      <p class="text-[10px] uppercase text-slate-400">Score 200+ XP</p>
+    </div>
+
+    <div class="badge-card grayscale opacity-50 transition-all duration-500 hover:grayscale-0 hover:opacity-100 text-center group" id="badge-gold">
+      <div class="w-20 h-20 mx-auto bg-yellow-100 dark:bg-yellow-900/20 rounded-2xl flex items-center justify-center text-3xl text-yellow-600 mb-3 group-hover:scale-110 transition">
+        <i class="fas fa-trophy"></i>
+      </div>
+      <p class="font-bold text-sm">Expert</p>
+      <p class="text-[10px] uppercase text-slate-400">Score 500+ XP</p>
+    </div>
+
+    <div class="badge-card grayscale opacity-50 transition-all duration-500 hover:grayscale-0 hover:opacity-100 text-center group" id="badge-diamond">
+      <div class="w-20 h-20 mx-auto bg-blue-100 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center text-3xl text-blue-500 mb-3 group-hover:scale-110 transition">
+        <i class="fas fa-gem"></i>
+      </div>
+      <p class="font-bold text-sm">Legend</p>
+      <p class="text-[10px] uppercase text-slate-400">Score 1000+ XP</p>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="src/js/main.js"></script>
+<script>
+loadComponent("navbar", "components/navbar.html");
+loadComponent("footer", "components/footer.html");
+
+function loadStats() {
+  const data = JSON.parse(localStorage.getItem("results")) || {
+    totalScore: 0,
+    bestScore: 0,
+    played: 0,
+    correct: 0,
+    wrong: 0
+  };
+
+  const accuracy = (data.correct + data.wrong === 0)
+    ? 0
+    : Math.round((data.correct / (data.correct + data.wrong)) * 100);
+
+  document.getElementById("totalScore").innerText = data.totalScore.toLocaleString();
+  document.getElementById("bestScore").innerText = data.bestScore;
+  document.getElementById("played").innerText = data.played;
+  document.getElementById("accuracy").innerText = accuracy + "%";
+
+  /* XP & LEVEL LOGIC */
+  let level = "Bronze";
+  let xp = data.totalScore || 0;
+  let nextThreshold = 1000;
+
+  if (xp >= 200) {
+    level = "Silver";
+    document.getElementById("badge-bronze").classList.remove("grayscale", "opacity-50");
+  }
+  if (xp >= 500) {
+    level = "Gold";
+    document.getElementById("badge-silver").classList.remove("grayscale", "opacity-50");
+  }
+  if (xp >= 1000) {
+    level = "Diamond";
+    document.getElementById("badge-gold").classList.remove("grayscale", "opacity-50");
+    document.getElementById("badge-diamond").classList.remove("grayscale", "opacity-50");
+  }
+
+  // Active status for the first badge if they have played at all
+  if (xp > 0) document.getElementById("badge-bronze").classList.remove("grayscale", "opacity-50");
+
+  document.getElementById("level").innerText = level;
+  document.getElementById("xpText").innerText = `${xp} / ${nextThreshold} XP`;
+  
+  const diff = nextThreshold - xp;
+  document.getElementById("nextLevelXp").innerText = diff > 0 ? diff : 0;
+
+  let percent = Math.min((xp / nextThreshold) * 100, 100);
+  setTimeout(() => {
+    document.getElementById("xpBar").style.width = percent + "%";
+  }, 300);
+}
+
+loadStats();
+</script>
+</body>
+</html>

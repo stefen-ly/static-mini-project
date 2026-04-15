@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizera | Choose Your Path</title>
+
+  <link rel="stylesheet" href="/src/output.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    .glass-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-[#0f172a] dark:text-white min-h-screen transition">
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+<!-- HEADER -->
+<section class="max-w-6xl mx-auto px-6 pt-36">
+  <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
+
+    <div>
+      <h1 class="text-4xl font-black mb-2">Choose Your Path</h1>
+      <p class="text-slate-500 dark:text-slate-400">
+        Level up your skills 🚀
+      </p>
+    </div>
+
+    <input id="searchInput"
+      type="text"
+      placeholder="Search category..."
+      class="px-5 py-3 rounded-xl border dark:bg-slate-800 w-full md:w-72 outline-none focus:ring-2 focus:ring-indigo-500">
+  </div>
+</section>
+
+<!-- CATEGORY GRID -->
+<section class="max-w-6xl mx-auto px-6 pb-20">
+  <div id="categoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- HTML -->
+    <a href="quiz.html?cat=html" data-name="html web"
+      class="cat-card card-orange">
+      <i class="fab fa-html5 text-4xl mb-4"></i>
+      <h3 class="title">HTML Mastery</h3>
+      <p class="desc">Structure websites</p>
+    </a>
+
+    <!-- CSS -->
+    <a href="quiz.html?cat=css" data-name="css design"
+      class="cat-card card-blue">
+      <i class="fab fa-css3-alt text-4xl mb-4"></i>
+      <h3 class="title">Modern CSS</h3>
+      <p class="desc">Flexbox, Grid, UI</p>
+    </a>
+
+    <!-- JS -->
+    <a href="quiz.html?cat=js" data-name="javascript"
+      class="cat-card card-yellow">
+      <i class="fab fa-js text-4xl mb-4"></i>
+      <h3 class="title">JavaScript</h3>
+      <p class="desc">Logic & DOM</p>
+    </a>
+
+    <!-- REACT -->
+    <a href="quiz.html?cat=react" data-name="react frontend"
+      class="cat-card card-cyan">
+      <i class="fab fa-react text-4xl mb-4"></i>
+      <h3 class="title">React</h3>
+      <p class="desc">Build modern UI</p>
+    </a>
+
+    <!-- PYTHON -->
+    <a href="quiz.html?cat=python" data-name="python backend"
+      class="cat-card card-green">
+      <i class="fab fa-python text-4xl mb-4"></i>
+      <h3 class="title">Python</h3>
+      <p class="desc">Backend & AI</p>
+    </a>
+
+    <!-- NODE -->
+    <a href="quiz.html?cat=node" data-name="node backend"
+      class="cat-card card-lime">
+      <i class="fab fa-node-js text-4xl mb-4"></i>
+      <h3 class="title">Node.js</h3>
+      <p class="desc">Server-side JS</p>
+    </a>
+
+    <!-- SQL -->
+    <a href="quiz.html?cat=sql" data-name="database sql"
+      class="cat-card card-orange">
+      <i class="fas fa-database text-4xl mb-4"></i>
+      <h3 class="title">SQL</h3>
+      <p class="desc">Database mastery</p>
+    </a>
+
+    <!-- JAVA -->
+    <a href="quiz.html?cat=java" data-name="java oop"
+      class="cat-card card-red">
+      <i class="fab fa-java text-4xl mb-4"></i>
+      <h3 class="title">Java</h3>
+      <p class="desc">OOP & Backend</p>
+    </a>
+
+    <!-- GIT -->
+    <a href="quiz.html?cat=git" data-name="git version control"
+      class="cat-card card-gray">
+      <i class="fab fa-git-alt text-4xl mb-4"></i>
+      <h3 class="title">Git & GitHub</h3>
+      <p class="desc">Version control</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<!-- STYLE -->
+<style>
+.cat-card {
+  padding: 30px;
+  border-radius: 1.5rem;
+  background: white;
+  transition: 0.3s;
+  border: 1px solid #eee;
+}
+
+.dark .cat-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.cat-card:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.desc {
+  font-size: 0.85rem;
+  color: gray;
+}
+
+.card-orange { color: #f97316 }
+.card-blue { color: #3b82f6 }
+.card-yellow { color: #eab308 }
+.card-green { color: #22c55e }
+.card-cyan { color: #06b6d4 }
+.card-lime { color: #84cc16 }
+.card-red { color: #ef4444 }
+.card-gray { color: #64748b }
+</style>
+
+<script src="src/js/main.js"></script>
+
+<script>
+const input = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".cat-card");
+
+input.addEventListener("input", (e) => {
+  const value = e.target.value.toLowerCase();
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+
+    if (name.includes(value)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+});
+
+loadComponent("navbar", "components/navbar.html");
+loadComponent("footer", "components/footer.html");
+</script>
+
+</body>
+</html>

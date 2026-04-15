@@ -1,0 +1,206 @@
+<nav class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 mt-2">
+    <div
+      class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-2xl border border-white/30 dark:border-gray-700 shadow-xl rounded-[1.5rem] px-5 py-2 min-h-[50px] flex items-center justify-between"
+    >
+      <!-- LOGO -->
+      <a href="index.html" class="flex shrink-0">
+        <img
+          src="/src/images/logo1.png"
+          alt="Quizera Logo"
+          class="h-9 md:h-[40px] w-auto object-contain transition-all duration-300 hover:scale-110 hover:rotate-3 drop-shadow-md"
+        />
+      </a>
+
+      <!-- DESKTOP MENU -->
+      <div
+        class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-gray-800 rounded-2xl p-1"
+      >
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="leaderboard.html" class="nav-link">Rankings</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="flex items-center gap-2">
+
+        <!-- USER INFO -->
+        <div
+          id="userBox"
+          class="hidden md:flex text-xs font-bold text-indigo-600 dark:text-indigo-400"
+        ></div>
+
+        <!-- DARK MODE -->
+        <button
+          onclick="toggleDarkMode()"
+          class="hidden md:flex w-10 h-10 bg-slate-100 dark:bg-gray-800 rounded-xl hover:scale-105 active:scale-95 transition items-center justify-center"
+        >
+          <!-- moon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+
+          <!-- sun -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden dark:block text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          id="mobile-menu-btn"
+          class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 bg-slate-100 dark:bg-gray-800 rounded-xl"
+        >
+          <span class="w-5 h-0.5 bg-slate-900 dark:bg-white"></span>
+          <span class="w-5 h-0.5 bg-slate-900 dark:bg-white"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+<div
+  id="mobile-overlay"
+  class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 z-40"
+></div>
+
+<div
+  id="mobile-menu-panel"
+  class="fixed top-0 right-0 h-full w-[280px] bg-white dark:bg-gray-900 shadow-2xl z-50
+         transform translate-x-full transition-transform duration-300 ease-in-out"
+>
+    <!-- HEADER -->
+    <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-800">
+      <h2 class="text-xs font-black text-gray-400 uppercase">Menu</h2>
+
+      <button
+        id="close-menu"
+        class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-gray-800"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- LINKS -->
+    <div class="flex flex-col gap-2 p-5">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="categories.html" class="mobile-link">Categories</a>
+      <a href="leaderboard.html" class="mobile-link">Leaderboard</a>
+      <a href="profile.html" class="mobile-link">Profile</a>
+
+      <hr class="my-3 border-gray-200 dark:border-gray-700" />
+
+      <button
+        onclick="resetGame()"
+        class="bg-red-500 text-white p-3 rounded-xl font-bold hover:scale-[1.02] transition"
+      >
+        Reset Progress
+      </button>
+    </div>
+  </div>
+</nav>
+<style>
+    .nav-link {
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748b;
+  transition: 0.2s;
+}
+
+.dark .nav-link {
+  color: #cbd5e1;
+}
+
+.nav-link:hover {
+  color: #4f46e5;
+  background: white;
+}
+
+.dark .nav-link:hover {
+  background: #1f2937;
+  color: #818cf8;
+}
+
+.mobile-link {
+  padding: 1rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.mobile-link:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+  transform: translateX(6px);
+}
+
+.dark .mobile-link:hover {
+  background: #1f2937;
+}
+</style>
+
+
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle("dark");
+}
+
+function initMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const overlay = document.getElementById("mobile-overlay");
+  const panel = document.getElementById("mobile-menu-panel");
+  const closeBtn = document.getElementById("close-menu");
+
+  if (!btn || !overlay || !panel || !closeBtn) {
+    console.error("Mobile menu elements missing");
+    return;
+  }
+
+  const openMenu = () => {
+    overlay.classList.remove("opacity-0", "pointer-events-none");
+    overlay.classList.add("opacity-100");
+
+    panel.classList.remove("translate-x-full");
+
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeMenu = () => {
+    overlay.classList.add("opacity-0", "pointer-events-none");
+    overlay.classList.remove("opacity-100");
+
+    panel.classList.add("translate-x-full");
+
+    document.body.style.overflow = "";
+  };
+
+  btn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+}
+
+function setActiveLink() {
+  const links = document.querySelectorAll(".nav-link");
+  const current = window.location.pathname.split("/").pop();
+
+  links.forEach((link) => {
+    if (link.getAttribute("href") === current) {
+      link.classList.add("bg-white", "dark:bg-gray-700", "text-indigo-600");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+      initMobileMenu();
+  setActiveLink();
+});
+</script>

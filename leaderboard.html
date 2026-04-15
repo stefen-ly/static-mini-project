@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizera - Leaderboard</title>
+
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-50 dark:bg-gray-900 dark:text-white">
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+<section class="pt-28 text-center px-6">
+  <div class="flex justify-center mb-4">
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="48" 
+      height="48" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      stroke-width="2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+      class="text-yellow-500"
+    >
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+    </svg>
+  </div>
+
+  <h1 class="text-4xl font-extrabold tracking-tight">
+    Global <span class="text-indigo-600">Leaderboard</span>
+  </h1>
+  <p class="text-gray-500 mt-2 text-lg">
+    Top players ranked by score
+  </p>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="max-w-4xl mx-auto px-6 py-10">
+
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow overflow-hidden">
+
+    <div class="grid grid-cols-4 p-4 font-bold border-b dark:border-gray-700 text-sm">
+      <span>Rank</span>
+      <span>Name</span>
+      <span>Score</span>
+      <span>Status</span>
+    </div>
+
+    <div id="board" class="divide-y dark:divide-gray-700"></div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<script src="src/js/main.js"></script>
+
+<script>
+loadComponent("navbar", "components/navbar.html");
+loadComponent("footer", "components/footer.html");
+
+
+function getLeaderboard() {
+  let data = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  // fallback demo data if empty
+  if (data.length === 0) {
+    data = [
+      { name: "Player One", score: 950 },
+      { name: "Player Two", score: 720 },
+      { name: "Guest", score: 500 },
+      { name: "Noob", score: 200 }
+    ];
+  }
+
+  return data.sort((a, b) => b.score - a.score);
+}
+
+function renderBoard() {
+  const board = document.getElementById("board");
+  const data = getLeaderboard();
+
+  // Helper to get rank icons
+  const getRankIcon = (index) => {
+    // Top 3 colors
+    const colors = ["text-yellow-500", "text-slate-400", "text-amber-700"];
+    const colorClass = index < 3 ? colors[index] : "text-gray-400";
+
+    // Medal icon for top 3, small circle for others
+    if (index < 3) {
+      return `
+        <svg class="w-5 h-5 ${colorClass}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>`;
+    }
+    
+    // Default lightning/star bolt icon for others
+    return `
+      <svg class="w-5 h-5 ${colorClass}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      </svg>`;
+  };
+
+  board.innerHTML = data.map((user, index) => {
+    return `
+      <div class="grid grid-cols-4 p-4 items-center text-sm border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+        <div class="flex items-center gap-3">
+          ${getRankIcon(index)}
+          <span class="font-bold text-gray-700">#${index + 1}</span>
+        </div>
+        <span class="font-medium text-gray-900">${user.name}</span>
+        <span class="font-bold text-indigo-600">${user.score.toLocaleString()}</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 w-fit">
+          Active
+        </span>
+      </div>
+    `;
+  }).join("");
+}
+
+renderBoard();
+</script>
+
+</body>
+</html>
